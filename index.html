@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration & Attendance Tracker</title>
+    <link rel="icon" href="image/title img.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <header class="bg-primary text-white p-3 mb-4 shadow">
+        <div class="container">
+            <h1 class="h3"><i class="bi bi-calendar-check-fill"></i> Event Registration & Attendance Tracker</h1>
+        </div>
+    </header>
+
+    <div class="container my-4">
+        
+        <section id="summary-section" class="mb-5">
+            <h2 class="h4 mb-3">Event Summary</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-info text-white shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Registered</h5>
+                            <p class="card-text h1" id="count-registered">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-success text-white shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Attendance Present</h5>
+                            <p class="card-text h1" id="count-present">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-warning text-dark shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Attendance Absent</h5>
+                            <p class="card-text h1" id="count-absent">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="registration-section" class="card shadow mb-5">
+            <div class="card-header bg-light">
+                <h3 class="h5 mb-0"><i class="bi bi-person-plus-fill"></i> Participant Registration</h3>
+            </div>
+            <div class="card-body">
+                <form id="registrationForm" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" required>
+                            <div class="invalid-feedback">Name is required.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" required>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="organization" class="form-label">Organization</label>
+                            <input type="text" class="form-control" id="organization">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="session" class="form-label">Session</label>
+                            <select class="form-select" id="session">
+                                <option value="Keynote">Keynote Address</option>
+                                <option value="Workshop-A">Workshop A: Development</option>
+                                <option value="Workshop-B">Workshop B: Design</option>
+                                <option value="Networking">Networking Lunch</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary mt-2"><i class="bi bi-save"></i> Register Participant</button>
+                </form>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="participants-section" class="mt-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0"><i class="bi bi-list-check"></i> Registered Participants</h2>
+                <button id="exportCsvBtn" class="btn btn-outline-secondary btn-sm" disabled>
+                    <i class="bi bi-file-earmark-spreadsheet"></i> Export CSV
+                </button>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover table-striped" id="participantsTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Organization</th>
+                            <th>Session</th>
+                            <th>Attendance</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="participantsTableBody">
+                        </tbody>
+                </table>
+            </div>
+            <p id="no-data-message" class="text-center text-muted mt-3 d-none">No participants registered yet.</p>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+   
+</body>
+</html>

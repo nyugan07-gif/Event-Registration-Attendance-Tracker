@@ -1,0 +1,28 @@
+/* Custom Styles */
+body {
+    background-color: #f8f9fa; /* Light background for contrast */
+}
+
+/* Emphasize the attendance status for better visibility */
+.status-present {
+    font-weight: bold;
+    color: #198754; /* Success green */
+}
+
+.status-absent {
+    font-weight: bold;
+    color: #dc3545; /* Danger red */
+}
+
+/* Style for the action buttons in the table */
+.action-btn-group .btn {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+}
+#exportCsvBtn{
+    transition:background-color 0.3s, color 0.3s;
+}
+#exportCsvBtn.clicked{
+    background-color:#0d6efd;
+    color:white
+}
